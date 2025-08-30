@@ -1,0 +1,53 @@
+<ion-content class="login-content" [fullscreen]="true">
+  <div class="main">  	
+    <input type="checkbox" id="chk" aria-hidden="true" [(ngModel)]="isSignUp" name="toggle">
+    
+    <!-- Signup Form -->
+    <div class="signup">
+      <form (ngSubmit)="register()">
+        <label for="chk" aria-hidden="true">Sign up</label>
+        <input type="text" 
+               placeholder="User name" 
+               [(ngModel)]="userName"
+               name="userName"
+               required>
+        <input type="email" 
+               placeholder="Email" 
+               [(ngModel)]="email"
+               name="email"
+               required>
+        <input type="password" 
+               placeholder="Password" 
+               [(ngModel)]="password"
+               name="password"
+               required>
+        <button type="submit">Sign up</button>
+      </form>
+    </div>
+
+    <!-- Login Form -->
+    <div class="login">
+      <form (ngSubmit)="login()">
+        <label for="chk" aria-hidden="true">Login</label>
+        <input type="email" 
+               placeholder="Email" 
+               [(ngModel)]="email"
+               name="loginEmail"
+               required>
+        <input type="password" 
+               placeholder="Password" 
+               [(ngModel)]="password"
+               name="loginPassword"
+               required>
+        <button type="submit">Login</button>
+      </form>
+    </div>
+
+    <!-- Toggle de método de autenticación -->
+    <div class="auth-method-toggle">
+      <ion-button fill="clear" size="small" (click)="toggleAuthMethod()">
+        {{ useSupabase ? 'Supabase' : 'Local' }}
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

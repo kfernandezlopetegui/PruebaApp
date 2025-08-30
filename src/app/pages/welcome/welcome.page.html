@@ -1,0 +1,58 @@
+<ion-content class="welcome-content" [fullscreen]="true">
+  <div class="welcome-container">
+    
+    <!-- Header con botón de logout -->
+    <div class="welcome-header">
+      <ion-button fill="clear" (click)="logout()" class="logout-btn">
+        <ion-icon name="log-out-outline"></ion-icon>
+        Salir
+      </ion-button>
+    </div>
+
+    <!-- Contenido principal -->
+    <div class="welcome-main">
+      <!-- Icono de usuario o avatar -->
+      <div class="user-avatar">
+        <ion-icon name="person-circle"></ion-icon>
+      </div>
+
+      <!-- Mensaje de bienvenida -->
+      <div class="welcome-message">
+        <h1>¡Bienvenido!</h1>
+        <p class="user-email">{{ userEmail }}</p>
+        <p class="welcome-subtitle">
+          Has iniciado sesión exitosamente en PruebaApp
+        </p>
+      </div>
+
+      <!-- Información del método usado -->
+      <div class="auth-info">
+        <div class="auth-method-card">
+          <ion-icon [name]="authMethod.icon"></ion-icon>
+          <div class="auth-details">
+            <h3>{{ authMethod.title }}</h3>
+            <p>{{ authMethod.description }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botones de acción -->
+      <div class="action-buttons">
+        <ion-button expand="block" (click)="goToApp()" class="primary-btn">
+          <ion-icon name="apps" slot="start"></ion-icon>
+          Ir a la App
+        </ion-button>
+        
+        <ion-button expand="block" fill="outline" (click)="viewProfile()" class="secondary-btn">
+          <ion-icon name="person" slot="start"></ion-icon>
+          Ver Perfil
+        </ion-button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="welcome-footer">
+      <p>Conectado con {{ authMethod.title }}</p>
+    </div>
+  </div>
+</ion-content>

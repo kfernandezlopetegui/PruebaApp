@@ -1,0 +1,276 @@
+.login-content {
+  --background: linear-gradient(to bottom, #0f0c29, #302b63, #24243e);
+  --padding-top: 0;
+  --padding-bottom: 0;
+}
+
+.main {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 350px;
+  height: 500px;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 5px 20px 50px rgba(0, 0, 0, 0.5);
+  
+  // Fondo degradado similar al original
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  
+  // O si prefieres una imagen de fondo
+  // background: url('../../assets/bg-pattern.jpg') no-repeat center/cover;
+}
+
+#chk {
+  display: none;
+}
+
+.signup {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  
+  form {
+    padding: 0 40px;
+    
+    label {
+      color: #fff;
+      font-size: 2.3em;
+      justify-content: center;
+      display: flex;
+      margin: 60px 0 40px 0;
+      font-weight: bold;
+      cursor: pointer;
+      transition: .5s ease-in-out;
+    }
+    
+    input {
+      width: 100%;
+      height: 20px;
+      background: rgba(255, 255, 255, 0.9);
+      justify-content: center;
+      display: block;
+      margin: 20px 0;
+      padding: 12px 15px;
+      border: none;
+      outline: none;
+      border-radius: 5px;
+      font-size: 16px;
+      box-sizing: border-box;
+      color: #2d1b69; // Azul oscuro bonito
+      
+      &::placeholder {
+        color: #7c7c7c; // Gris más claro para el placeholder
+      }
+      
+      &:focus {
+        background: #fff;
+        box-shadow: 0 0 10px rgba(87, 59, 138, 0.3);
+        color: #2d1b69; // Mantener azul oscuro al hacer focus
+      }
+    }
+    
+    button {
+      width: 100%;
+      height: 40px;
+      margin: 30px 0 10px 0;
+      justify-content: center;
+      display: block;
+      color: #fff;
+      background: #573b8a;
+      font-size: 1em;
+      font-weight: bold;
+      outline: none;
+      border: none;
+      border-radius: 5px;
+      transition: .2s ease-in;
+      cursor: pointer;
+      
+      &:hover {
+        background: #6d44b8;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(87, 59, 138, 0.4);
+      }
+    }
+  }
+}
+
+.login {
+  height: 460px;
+  background: #eee;
+  border-radius: 60% / 10%;
+  transform: translateY(-180px);
+  transition: .8s ease-in-out;
+  
+  form {
+    padding: 0 40px;
+    
+    label {
+      color: #573b8a;
+      font-size: 2.3em;
+      justify-content: center;
+      display: flex;
+      margin: 60px 0 40px 0;
+      font-weight: bold;
+      cursor: pointer;
+      transition: .5s ease-in-out;
+      transform: scale(.6);
+    }
+    
+    input {
+      width: 100%;
+      height: 20px;
+      background: rgba(255, 255, 255, 0.9);
+      justify-content: center;
+      display: block;
+      margin: 20px 0;
+      padding: 12px 15px;
+      border: none;
+      outline: none;
+      border-radius: 5px;
+      font-size: 16px;
+      box-sizing: border-box;
+      color: #2d1b69 !important; // Azul oscuro con !important para el login
+      
+      &::placeholder {
+        color: #7c7c7c !important; // Gris más claro
+      }
+      
+      &:focus {
+        background: #fff;
+        box-shadow: 0 0 10px rgba(87, 59, 138, 0.2);
+        color: #2d1b69 !important; // Azul oscuro al hacer focus
+      }
+      
+      // Específico para autocomplete
+      &:-webkit-autofill,
+      &:-webkit-autofill:hover,
+      &:-webkit-autofill:focus {
+        -webkit-text-fill-color: #2d1b69 !important;
+        -webkit-box-shadow: 0 0 0px 1000px rgba(255, 255, 255, 0.9) inset;
+        transition: background-color 5000s ease-in-out 0s;
+      }
+    }
+    
+    button {
+      width: 100%;
+      height: 40px;
+      margin: 30px 0 10px 0;
+      justify-content: center;
+      display: block;
+      color: #fff;
+      background: #573b8a;
+      font-size: 1em;
+      font-weight: bold;
+      outline: none;
+      border: none;
+      border-radius: 5px;
+      transition: .2s ease-in;
+      cursor: pointer;
+      
+      &:hover {
+        background: #6d44b8;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(87, 59, 138, 0.4);
+      }
+    }
+  }
+}
+
+// Animaciones del slide
+#chk:checked ~ .login {
+  transform: translateY(-500px);
+  
+  label {
+    transform: scale(1) !important;
+  }
+}
+
+#chk:checked ~ .signup label {
+  transform: scale(.6);
+}
+
+// Toggle del método de auth
+.auth-method-toggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 100;
+  
+  ion-button {
+    --color: rgba(255, 255, 255, 0.9);
+    --background: rgba(255, 255, 255, 0.15);
+    --background-activated: rgba(255, 255, 255, 0.25);
+    --background-hover: rgba(255, 255, 255, 0.2);
+    --border-radius: 20px;
+    --border-color: transparent;
+    --border-style: none;
+    --border-width: 0;
+    --box-shadow: none;
+    --ripple-color: transparent;
+    --padding-start: 16px;
+    --padding-end: 16px;
+    --height: 36px;
+    font-size: 12px;
+    font-weight: 500;
+    backdrop-filter: blur(10px);
+    
+    // Quitar todos los bordes y sombras del botón nativo
+    &::part(native) {
+      border: none !important;
+      box-shadow: none !important;
+      outline: none !important;
+      background: rgba(255, 255, 255, 0.15) !important;
+      border-radius: 20px !important;
+    }
+    
+    // Quitar el ripple effect que causa el rectángulo
+    &::part(native):focus,
+    &::part(native):active {
+      outline: none !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+  }
+}
+
+// Opción inline dentro del formulario
+.auth-method-inline {
+  text-align: center;
+  margin-top: 15px;
+  
+  small {
+    color: #573b8a;
+    font-size: 11px;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 10px;
+    background: rgba(87, 59, 138, 0.1);
+    transition: all 0.2s ease;
+    
+    &:hover {
+      background: rgba(87, 59, 138, 0.2);
+      transform: scale(1.05);
+    }
+  }
+}
+
+// Mejoras para dispositivos móviles
+@media (max-height: 600px) {
+  .main {
+    height: 450px;
+    width: 320px;
+  }
+  
+  .signup form label,
+  .login form label {
+    margin: 40px 0 30px 0;
+    font-size: 2em;
+  }
+  
+  .signup form input,
+  .login form input {
+    margin: 15px 0;
+  }
+}
