@@ -1,0 +1,81 @@
+<ion-content [fullscreen]="true" class="splash-content">
+  <div 
+    class="splash-container" 
+    #splashContainer 
+    (click)="skipAnimation()">
+
+    <!-- FASE 1: Logo estático simple (como WhatsApp) -->
+    <div class="static-logo-container" *ngIf="showStaticLogo" #staticLogo>
+      <div class="simple-logo">
+        <div class="logo-hexagon-simple">
+          <div class="logo-inner">PA</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FASE 2: Contenido animado completo -->
+    <div class="animated-content" *ngIf="showAnimatedContent" #animatedContent>
+      <!-- Fondo animado con partículas -->
+      <div class="background-animation">
+        <div class="particle" *ngFor="let i of [1,2,3,4,5,6,7,8]"></div>
+      </div>
+
+      <!-- Contenido principal -->
+      <div class="splash-main">
+        
+        <!-- Nombre del estudiante (parte superior) -->
+        <div class="student-name-container">
+          <h1 class="student-name">{{ studentInfo.name }}</h1>
+          <div class="name-underline"></div>
+        </div>
+
+        <!-- Logo personalizado (centro) -->
+        <div class="logo-container">
+          <div class="logo-wrapper">
+            <!-- Icono hexagonal personalizado -->
+            <div class="logo-hexagon">
+              <div class="hexagon-inner">
+                <div class="logo-content">
+                  <div class="logo-symbol">PA</div>
+                  <div class="logo-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Anillos orbitales -->
+            <div class="orbital-ring ring-1"></div>
+            <div class="orbital-ring ring-2"></div>
+          </div>
+          
+          <!-- Nombre de la app -->
+          <div class="app-name">
+            <span class="app-title">PruebaApp</span>
+            <span class="app-subtitle">Sistema de Autenticación</span>
+          </div>
+        </div>
+
+        <!-- División e información (parte inferior) -->
+        <div class="division-container">
+          <div class="division-info">
+            <p class="division-text">{{ studentInfo.division }}</p>
+            <p class="year-text">{{ studentInfo.year }}</p>
+          </div>
+          <div class="tech-badges">
+            <span class="tech-badge">Ionic</span>
+            <span class="tech-badge">Angular</span>
+            <span class="tech-badge">Supabase</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Indicador de toque -->
+      <div class="tap-indicator">
+        <ion-text color="medium">Toca para continuar</ion-text>
+        <div class="tap-ripple"></div>
+      </div>
+    </div>
+  </div>
+</ion-content>

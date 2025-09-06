@@ -1,14 +1,39 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { 
   IonContent,
+  IonHeader,          // ✅ Agregar
+  IonToolbar,         // ✅ Agregar
+  IonTitle,           // ✅ Agregar
+  IonButtons,         // ✅ Agregar
   IonButton,
+  IonIcon,
+  IonItem,
+  IonInput,
+  IonText,
   ToastController,
   LoadingController
 } from '@ionic/angular/standalone';
-import { Router } from '@angular/router';
-import { Auth } from '../../services/auth';
+
+import { addIcons } from 'ionicons';
+import { 
+  cloudOutline, 
+  phonePortraitOutline,
+  mailOutline,
+  lockClosedOutline,
+  eyeOutline,
+  eyeOffOutline,
+  logInOutline,
+  arrowForwardCircleOutline,
+  shieldCheckmark,
+  personCircle,
+  school
+} from 'ionicons/icons';
+
+import { Auth, QuickUser } from '../../services/auth';
+import { FormData } from '../../services/form-data';
 
 @Component({
   selector: 'app-login',
@@ -17,7 +42,15 @@ import { Auth } from '../../services/auth';
   standalone: true,
   imports: [
     IonContent,
+    IonHeader,          // ✅ Agregar a imports
+    IonToolbar,         // ✅ Agregar a imports
+    IonTitle,           // ✅ Agregar a imports
+    IonButtons,         // ✅ Agregar a imports
     IonButton,
+    IonIcon,
+    IonItem,
+    IonInput,
+    IonText,
     CommonModule, 
     FormsModule
   ]
@@ -27,15 +60,48 @@ export class LoginPage implements OnInit {
   private router = inject(Router);
   private toastController = inject(ToastController);
   private loadingController = inject(LoadingController);
+  private formDataService = inject(FormData);
 
+  // Campos del formulario
   email: string = '';
   password: string = '';
-  userName: string = '';
+  showPassword: boolean = false;
+  
+  // Control de la UI
   useSupabase: boolean = true;
-  isSignUp: boolean = false;
+  quickAccessUsers: QuickUser[] = [];
+
+  constructor() {
+    addIcons({ 
+      cloudOutline, 
+      phonePortraitOutline,
+      mailOutline,
+      lockClosedOutline,
+      eyeOutline,
+      eyeOffOutline,
+      logInOutline,
+      arrowForwardCircleOutline,
+      shieldCheckmark,
+      personCircle,
+      school
+    });
+  }
 
   ngOnInit() {
+    this.formDataService.clearLoginData();
+    this.clearFields();
     this.checkIfLoggedIn();
+    this.loadQuickAccessUsers();
+  }
+
+  ionViewWillEnter() {
+    this.formDataService.clearLoginData();
+    this.clearFields();
+  }
+
+  ionViewDidLeave() {
+    this.formDataService.clearLoginData();
+    this.clearFields();
   }
 
   async checkIfLoggedIn() {
@@ -45,14 +111,41 @@ export class LoginPage implements OnInit {
     }
   }
 
+  loadQuickAccessUsers() {
+    this.quickAccessUsers = [
+      {
+        index: 0,
+        name: 'Administrador',
+        email: 'admin@prueba.com',
+        avatar: 'shield-checkmark',
+        description: 'Acceso completo al sistema'
+      },
+      {
+        index: 1,
+        name: 'Usuario Demo',
+        email: 'demo@prueba.com',
+        avatar: 'person-circle',
+        description: 'Usuario de demostración'
+      },
+      {
+        index: 2,
+        name: 'Estudiante',
+        email: 'estudiante@prueba.com',
+        avatar: 'school',
+        description: 'Acceso limitado'
+      }
+    ];
+  }
+
   async login() {
     if (!this.email || !this.password) {
-      this.showToast('Por favor completa todos los campos');
+      this.showToast('Por favor completa todos los campos', 'warning');
       return;
     }
 
     const loading = await this.loadingController.create({
-      message: 'Iniciando sesión...'
+      message: 'Iniciando sesión...',
+      spinner: 'crescent'
     });
     await loading.present();
 
@@ -65,55 +158,101 @@ export class LoginPage implements OnInit {
         result = await this.authService.loginWithLocalStorage(this.email, this.password);
       }
 
+      await loading.dismiss();
+
       if (result.success) {
-        this.showToast('¡Bienvenido!');
+        this.showToast('¡Bienvenido!', 'success');
+        this.clearFields();
         this.router.navigate(['/welcome']);
       } else {
-        this.showToast(result.error || 'Error en el login');
+        this.showToast(result.error || 'Error en el login', 'danger');
       }
     } catch (error) {
-      this.showToast('Error inesperado');
-    } finally {
-      loading.dismiss();
+      await loading.dismiss();
+      this.showToast('Error inesperado', 'danger');
     }
   }
 
-  async register() {
-    if (!this.email || !this.password) {
-      this.showToast('Por favor completa todos los campos');
+  async quickAccess(userIndex: number) {
+    const user = this.quickAccessUsers.find(u => u.index === userIndex);
+    if (!user) {
+      this.showToast('Usuario no válido', 'danger');
       return;
     }
 
-    if (this.useSupabase) {
-      const loading = await this.loadingController.create({
-        message: 'Registrando usuario...'
-      });
-      await loading.present();
+    const loading = await this.loadingController.create({
+      message: `Accediendo como ${user.name}...`,
+      spinner: 'circular'
+    });
+    await loading.present();
 
-      const result = await this.authService.register(this.email, this.password);
-      loading.dismiss();
+    try {
+      const credentials = this.getQuickAccessCredentials(userIndex);
+      let result;
+      
+      if (this.useSupabase) {
+        result = await this.authService.loginWithSupabase(credentials.email, credentials.password);
+      } else {
+        result = await this.authService.loginWithLocalStorage(credentials.email, credentials.password);
+      }
+
+      await loading.dismiss();
 
       if (result.success) {
-        this.showToast('Usuario registrado exitosamente');
+        this.showToast(`¡Bienvenido ${user.name}!`, 'success');
+        this.clearFields();
+        this.router.navigate(['/welcome']);
       } else {
-        this.showToast(result.error || 'Error en el registro');
+        this.showToast(result.error || 'Error en acceso rápido', 'danger');
       }
-    } else {
-      this.showToast('Registro solo disponible con Supabase');
+    } catch (error) {
+      await loading.dismiss();
+      this.showToast('Error en acceso rápido', 'danger');
     }
+  }
+
+  private getQuickAccessCredentials(userIndex: number) {
+    const credentials = [
+      { email: 'admin@prueba.com', password: 'Admin123!' },
+      { email: 'demo@prueba.com', password: 'Demo123!' },
+      { email: 'estudiante@prueba.com', password: 'Estudiante123!' }
+    ];
+    return credentials[userIndex] || credentials[0];
+  }
+
+  togglePasswordVisibility() {
+    this.showPassword = !this.showPassword;
   }
 
   toggleAuthMethod() {
     this.useSupabase = !this.useSupabase;
-    this.showToast(`Usando ${this.useSupabase ? 'Supabase' : 'LocalStorage'}`);
+    this.showToast(`Usando ${this.useSupabase ? 'Supabase' : 'LocalStorage'}`, 'primary');
   }
 
-  async showToast(message: string) {
+  goToRegister() {
+    this.clearFields();
+    this.router.navigate(['/register']);
+  }
+
+  private clearFields() {
+    this.email = '';
+    this.password = '';
+  }
+
+  private async showToast(message: string, color: 'success' | 'danger' | 'warning' | 'primary' = 'success') {
     const toast = await this.toastController.create({
       message: message,
-      duration: 2000,
-      position: 'bottom'
+      duration: 3000,
+      position: 'top',
+      color,
+      cssClass: 'custom-toast',
+      buttons: [
+        {
+          text: 'Cerrar',
+          role: 'cancel'
+        }
+      ]
     });
-    toast.present();
+    await toast.present();
   }
 }

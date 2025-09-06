@@ -1,0 +1,361 @@
+// Contenido principal
+.register-content {
+  --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --padding-top: 0;
+  --padding-bottom: 0;
+  --padding-start: 16px;
+  --padding-end: 16px;
+}
+
+// Header personalizado
+.register-header {
+  ion-toolbar {
+    --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --color: white;
+    --border-color: transparent;
+    
+    ion-title {
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+    
+    ion-back-button {
+      --color: white;
+      --icon-font-size: 1.1rem;
+    }
+  }
+}
+
+// Wrapper principal para register
+.register-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100%;
+  padding: clamp(15px, 3vw, 20px) 0;
+  padding-bottom: clamp(25px, 6vw, 35px);
+  gap: clamp(15px, 4vw, 20px);
+}
+
+// Header section para register
+.header-section {
+  text-align: center;
+  width: 100%;
+  flex-shrink: 0;
+  
+  .logo-mini {
+    margin-bottom: clamp(12px, 3vw, 16px);
+    
+    .logo-hexagon-mini {
+      width: clamp(55px, 10vw, 70px);
+      height: clamp(55px, 10vw, 70px);
+      background: linear-gradient(135deg, #ffffff, #f0f0f0);
+      clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      font-weight: 900;
+      color: #667eea;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    }
+  }
+
+  h1 {
+    color: white;
+    font-size: clamp(1.6rem, 5vw, 2rem);
+    font-weight: 700;
+    margin: 0 0 8px 0;
+    text-shadow: 0 3px 15px rgba(0, 0, 0, 0.4);
+  }
+
+  p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: clamp(0.85rem, 2.5vw, 1rem);
+    margin: 0;
+    font-weight: 300;
+  }
+}
+
+// Formulario de registro
+.register-form-section {
+  width: 100%;
+  max-width: 380px;
+  flex-shrink: 0;
+}
+
+.form-group {
+  margin-bottom: clamp(12px, 3vw, 16px);
+}
+
+.form-item {
+  --background: rgba(255, 255, 255, 0.95);
+  --border-radius: 12px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --min-height: clamp(48px, 10vw, 52px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+
+  &:focus-within {
+    --background: #ffffff;
+    border-color: #667eea;
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+    transform: translateY(-1px);
+  }
+  
+  &.valid {
+    border-color: #28a745;
+    --background: rgba(40, 167, 69, 0.08);
+  }
+  
+  &.invalid {
+    border-color: #dc3545;
+    --background: rgba(220, 53, 69, 0.08);
+  }
+
+  .field-icon {
+    color: #667eea;
+    font-size: clamp(1rem, 2.8vw, 1.2rem);
+    margin-right: 12px;
+  }
+
+  .validation-icon {
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+  }
+
+  .password-toggle {
+    --color: #6c757d;
+    --background: transparent;
+    --padding-start: 8px;
+    --padding-end: 8px;
+    
+    &:hover {
+      --color: #667eea;
+    }
+  }
+}
+
+// Mensajes de error
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 0 12px;
+  color: #ff6b6b;
+  font-size: clamp(0.7rem, 1.8vw, 0.8rem);
+  font-weight: 500;
+
+  ion-icon {
+    font-size: clamp(0.8rem, 2vw, 0.9rem);
+    flex-shrink: 0;
+  }
+}
+
+// Términos y condiciones
+.terms-item {
+  --background: rgba(255, 255, 255, 0.1);
+  --border-radius: 12px;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  --min-height: auto;
+  padding: 12px 0;
+
+  ion-checkbox {
+    --size: clamp(16px, 4vw, 20px);
+    --border-radius: 4px;
+    margin-right: 12px;
+    
+    &.invalid {
+      --border-color: #dc3545;
+    }
+  }
+
+  .terms-text {
+    font-size: clamp(0.8rem, 2vw, 0.9rem);
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.4;
+
+    .link {
+      color: #ffffff;
+      text-decoration: underline;
+      font-weight: 600;
+      cursor: pointer;
+      
+      &:hover {
+        color: #f8f9fa;
+      }
+    }
+  }
+}
+
+// Botón de registro
+.register-button {
+  --background: linear-gradient(45deg, #28a745, #20c997);
+  --background-hover: linear-gradient(45deg, #218838, #1ea085);
+  --border-radius: 20px;
+  --padding-top: clamp(10px, 2.5vw, 12px);
+  --padding-bottom: clamp(10px, 2.5vw, 12px);
+  --box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+  margin-top: 8px;
+  font-weight: 600;
+  font-size: clamp(0.85rem, 2.2vw, 0.95rem);
+  text-transform: none;
+  transition: all 0.3s ease;
+
+  &:hover:not([disabled]) {
+    transform: translateY(-2px);
+    --box-shadow: 0 8px 25px rgba(40, 167, 69, 0.6);
+  }
+
+  &[disabled] {
+    --background: rgba(255, 255, 255, 0.3);
+    --color: rgba(255, 255, 255, 0.6);
+    --box-shadow: none;
+  }
+}
+
+// Link al login
+.login-link {
+  text-align: center;
+  flex-shrink: 0;
+  margin-top: clamp(15px, 4vw, 20px);
+  padding-bottom: clamp(15px, 4vw, 20px);
+
+  ion-text {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: clamp(0.8rem, 2vw, 0.9rem);
+
+    .link {
+      color: white;
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: #f8f9fa;
+      }
+    }
+  }
+}
+
+// Media queries para pantallas cortas
+@media (max-height: 700px) {
+  .register-content-wrapper {
+    padding: clamp(10px, 2vw, 15px) 0;
+    padding-bottom: clamp(20px, 4vw, 25px);
+    gap: clamp(10px, 2vw, 15px);
+  }
+
+  .header-section {
+    .logo-mini {
+      margin-bottom: clamp(8px, 2vw, 12px);
+      
+      .logo-hexagon-mini {
+        width: 55px;
+        height: 55px;
+        font-size: 1rem;
+      }
+    }
+
+    h1 {
+      font-size: clamp(1.4rem, 4vw, 1.7rem);
+      margin-bottom: 6px;
+    }
+
+    p {
+      font-size: clamp(0.8rem, 2.2vw, 0.9rem);
+    }
+  }
+
+  .form-group {
+    margin-bottom: 10px;
+  }
+}
+
+@media (max-height: 600px) {
+  .register-content-wrapper {
+    padding: clamp(8px, 1.5vw, 10px) 0;
+    padding-bottom: clamp(15px, 3vw, 20px);
+    gap: clamp(8px, 1.5vw, 12px);
+  }
+
+  .header-section {
+    .logo-mini {
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 1.3rem;
+      margin-bottom: 4px;
+    }
+
+    p {
+      font-size: 0.8rem;
+    }
+  }
+
+  .form-group {
+    margin-bottom: 8px;
+  }
+
+  .form-item {
+    --min-height: 45px;
+  }
+}
+
+// Media queries para pantallas pequeñas
+@media (max-width: 480px) {
+  .register-content-wrapper {
+    padding: 10px 0 15px 0;
+    gap: 12px;
+  }
+
+  .form-item {
+    --min-height: 48px;
+  }
+}
+
+// Estilos globales para alerts
+:global(.success-alert) {
+  --background: rgba(40, 167, 69, 0.95);
+  --color: white;
+  --border-radius: 15px;
+  backdrop-filter: blur(10px);
+
+  .alert-head {
+    color: white;
+    font-weight: 700;
+  }
+
+  .alert-message {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+}
+
+// Toast personalizado
+:global(.custom-toast) {
+  --border-radius: 12px;
+  --box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  --width: 90%;
+  --max-width: 350px;
+  
+  .toast-wrapper {
+    margin-top: 70px;
+    backdrop-filter: blur(10px);
+  }
+  
+  .toast-message {
+    font-size: clamp(0.85rem, 2.2vw, 0.95rem);
+    font-weight: 500;
+    text-align: center;
+    padding: 4px 8px;
+  }
+}

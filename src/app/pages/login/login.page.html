@@ -1,53 +1,117 @@
-<ion-content class="login-content" [fullscreen]="true">
-  <div class="main">  	
-    <input type="checkbox" id="chk" aria-hidden="true" [(ngModel)]="isSignUp" name="toggle">
-    
-    <!-- Signup Form -->
-    <div class="signup">
-      <form (ngSubmit)="register()">
-        <label for="chk" aria-hidden="true">Sign up</label>
-        <input type="text" 
-               placeholder="User name" 
-               [(ngModel)]="userName"
-               name="userName"
-               required>
-        <input type="email" 
-               placeholder="Email" 
-               [(ngModel)]="email"
-               name="email"
-               required>
-        <input type="password" 
-               placeholder="Password" 
-               [(ngModel)]="password"
-               name="password"
-               required>
-        <button type="submit">Sign up</button>
-      </form>
-    </div>
-
-    <!-- Login Form -->
-    <div class="login">
-      <form (ngSubmit)="login()">
-        <label for="chk" aria-hidden="true">Login</label>
-        <input type="email" 
-               placeholder="Email" 
-               [(ngModel)]="email"
-               name="loginEmail"
-               required>
-        <input type="password" 
-               placeholder="Password" 
-               [(ngModel)]="password"
-               name="loginPassword"
-               required>
-        <button type="submit">Login</button>
-      </form>
-    </div>
-
-    <!-- Toggle de método de autenticación -->
-    <div class="auth-method-toggle">
+<!-- ✅ QUITAR [translucent]="true" -->
+<ion-header class="login-header">
+  <ion-toolbar>
+    <ion-title>PruebaApp</ion-title>
+    <ion-buttons slot="end">
       <ion-button fill="clear" size="small" (click)="toggleAuthMethod()">
+        <ion-icon 
+          [name]="useSupabase ? 'cloud-outline' : 'phone-portrait-outline'" 
+          slot="start">
+        </ion-icon>
         {{ useSupabase ? 'Supabase' : 'Local' }}
       </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<!-- ✅ CAMBIO CLAVE: Usar [scrollY]="true" para permitir scroll -->
+<ion-content [scrollY]="true" class="login-content ion-padding">
+  <div class="login-content-wrapper">
+    
+    <!-- Header con logo -->
+    <div class="header-section">
+      <div class="logo-mini">
+        <div class="logo-hexagon-mini">PA</div>
+      </div>
+      <h1>Iniciar Sesión</h1>
+      <p>Bienvenido de nuevo</p>
+    </div>
+
+    <!-- Formulario de Login -->
+    <div class="login-form-section">
+      <form (ngSubmit)="login()" class="login-form">
+        
+        <!-- Campo Email -->
+        <div class="form-group">
+          <ion-item lines="none" class="form-item">
+            <ion-icon name="mail-outline" slot="start" class="field-icon"></ion-icon>
+            <ion-input
+              [(ngModel)]="email"
+              name="email"
+              type="email"
+              placeholder="Correo electrónico"
+              fill="outline"
+              required>
+            </ion-input>
+          </ion-item>
+        </div>
+
+        <!-- Campo Contraseña -->
+        <div class="form-group">
+          <ion-item lines="none" class="form-item">
+            <ion-icon name="lock-closed-outline" slot="start" class="field-icon"></ion-icon>
+            <ion-input
+              [(ngModel)]="password"
+              name="password"
+              [type]="showPassword ? 'text' : 'password'"
+              placeholder="Contraseña"
+              fill="outline"
+              required>
+            </ion-input>
+            <ion-button
+              fill="clear"
+              slot="end"
+              (click)="togglePasswordVisibility()"
+              class="password-toggle">
+              <ion-icon
+                [name]="showPassword ? 'eye-off-outline' : 'eye-outline'">
+              </ion-icon>
+            </ion-button>
+          </ion-item>
+        </div>
+
+        <!-- Botón Login -->
+        <ion-button
+          type="submit"
+          expand="block"
+          class="login-button">
+          <ion-icon name="log-in-outline" slot="start"></ion-icon>
+          Iniciar Sesión
+        </ion-button>
+      </form>
+    </div>
+
+    <!-- Acceso Rápido -->
+    <div class="quick-access-section">
+      <div class="section-divider">
+        <span>Acceso Rápido</span>
+      </div>
+      
+      <div class="quick-users-grid">
+        <div 
+          *ngFor="let user of quickAccessUsers" 
+          class="quick-user-card"
+          (click)="quickAccess(user.index)">
+          <div class="user-avatar">
+            <ion-icon [name]="user.avatar"></ion-icon>
+          </div>
+          <div class="user-info">
+            <h4>{{ user.name }}</h4>
+            <p>{{ user.email }}</p>
+          </div>
+          <div class="access-indicator">
+            <ion-icon name="arrow-forward-circle-outline"></ion-icon>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Link al Registro -->
+    <div class="register-link">
+      <ion-text>
+        ¿No tienes cuenta? 
+        <span class="link" (click)="goToRegister()">Regístrate aquí</span>
+      </ion-text>
     </div>
   </div>
 </ion-content>

@@ -1,0 +1,184 @@
+<!-- ✅ QUITAR [translucent]="true" -->
+<ion-header class="register-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/login" text="Volver"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Crear Cuenta</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<!-- ✅ QUITAR [fullscreen]="true" y usar ion-padding -->
+<ion-content [scrollY]="true" class="register-content ion-padding">
+  <div class="register-content-wrapper">
+    
+    <!-- Header con logo -->
+    <div class="header-section">
+      <div class="logo-mini">
+        <div class="logo-hexagon-mini">PA</div>
+      </div>
+      <h1>Crear Cuenta</h1>
+      <p>Únete a PruebaApp</p>
+    </div>
+
+    <!-- Formulario de Registro -->
+    <div class="register-form-section">
+      <form [formGroup]="registerForm" (ngSubmit)="onRegister()" class="register-form">
+        
+        <!-- Campo Nombre -->
+        <div class="form-group">
+          <ion-item 
+            lines="none" 
+            class="form-item"
+            [class.valid]="isFieldValid('name')"
+            [class.invalid]="isFieldInvalid('name')">
+            <ion-icon name="person-outline" slot="start" class="field-icon"></ion-icon>
+            <ion-input
+              formControlName="name"
+              type="text"
+              placeholder="Nombre completo"
+              fill="outline">
+            </ion-input>
+            <ion-icon 
+              *ngIf="isFieldValid('name')"
+              name="checkmark-circle" 
+              slot="end" 
+              color="success"
+              class="validation-icon">
+            </ion-icon>
+          </ion-item>
+          <div class="error-message" *ngIf="getFieldError('name')">
+            <ion-icon name="alert-circle-outline"></ion-icon>
+            {{ getFieldError('name') }}
+          </div>
+        </div>
+
+        <!-- Campo Email -->
+        <div class="form-group">
+          <ion-item 
+            lines="none" 
+            class="form-item"
+            [class.valid]="isFieldValid('email')"
+            [class.invalid]="isFieldInvalid('email')">
+            <ion-icon name="mail-outline" slot="start" class="field-icon"></ion-icon>
+            <ion-input
+              formControlName="email"
+              type="email"
+              placeholder="Correo electrónico"
+              fill="outline">
+            </ion-input>
+            <ion-icon 
+              *ngIf="isFieldValid('email')"
+              name="checkmark-circle" 
+              slot="end" 
+              color="success"
+              class="validation-icon">
+            </ion-icon>
+          </ion-item>
+          <div class="error-message" *ngIf="getFieldError('email')">
+            <ion-icon name="alert-circle-outline"></ion-icon>
+            {{ getFieldError('email') }}
+          </div>
+        </div>
+
+        <!-- Campo Contraseña -->
+        <div class="form-group">
+          <ion-item 
+            lines="none" 
+            class="form-item"
+            [class.valid]="isFieldValid('password')"
+            [class.invalid]="isFieldInvalid('password')">
+            <ion-icon name="lock-closed-outline" slot="start" class="field-icon"></ion-icon>
+            <ion-input
+              formControlName="password"
+              [type]="showPassword ? 'text' : 'password'"
+              placeholder="Contraseña"
+              fill="outline">
+            </ion-input>
+            <ion-button
+              fill="clear"
+              slot="end"
+              (click)="togglePasswordVisibility('password')"
+              class="password-toggle">
+              <ion-icon
+                [name]="showPassword ? 'eye-off-outline' : 'eye-outline'">
+              </ion-icon>
+            </ion-button>
+          </ion-item>
+          <div class="error-message" *ngIf="getFieldError('password')">
+            <ion-icon name="alert-circle-outline"></ion-icon>
+            {{ getFieldError('password') }}
+          </div>
+        </div>
+
+        <!-- Campo Confirmar Contraseña -->
+        <div class="form-group">
+          <ion-item 
+            lines="none" 
+            class="form-item"
+            [class.valid]="isFieldValid('confirmPassword') && !registerForm.errors?.['passwordMismatch']"
+            [class.invalid]="isFieldInvalid('confirmPassword') || registerForm.errors?.['passwordMismatch']">
+            <ion-icon name="lock-closed-outline" slot="start" class="field-icon"></ion-icon>
+            <ion-input
+              formControlName="confirmPassword"
+              [type]="showConfirmPassword ? 'text' : 'password'"
+              placeholder="Confirmar contraseña"
+              fill="outline">
+            </ion-input>
+            <ion-button
+              fill="clear"
+              slot="end"
+              (click)="togglePasswordVisibility('confirmPassword')"
+              class="password-toggle">
+              <ion-icon
+                [name]="showConfirmPassword ? 'eye-off-outline' : 'eye-outline'">
+              </ion-icon>
+            </ion-button>
+          </ion-item>
+          <div class="error-message" *ngIf="getFieldError('confirmPassword')">
+            <ion-icon name="alert-circle-outline"></ion-icon>
+            {{ getFieldError('confirmPassword') }}
+          </div>
+        </div>
+
+        <!-- Términos y Condiciones -->
+        <div class="form-group">
+          <ion-item lines="none" class="terms-item">
+            <ion-checkbox 
+              formControlName="acceptTerms"
+              slot="start"
+              [class.invalid]="isFieldInvalid('acceptTerms')">
+            </ion-checkbox>
+            <ion-text class="terms-text">
+              Acepto los <span class="link">términos y condiciones</span> y la 
+              <span class="link">política de privacidad</span>
+            </ion-text>
+          </ion-item>
+          <div class="error-message" *ngIf="getFieldError('acceptTerms')">
+            <ion-icon name="alert-circle-outline"></ion-icon>
+            {{ getFieldError('acceptTerms') }}
+          </div>
+        </div>
+
+        <!-- Botón de Registro -->
+        <ion-button
+          type="submit"
+          expand="block"
+          class="register-button"
+          [disabled]="!registerForm.valid || isLoading">
+          <ion-icon name="person-add-outline" slot="start"></ion-icon>
+          <span *ngIf="!isLoading">Crear Cuenta</span>
+          <span *ngIf="isLoading">Registrando...</span>
+        </ion-button>
+      </form>
+    </div>
+
+    <!-- Link al Login -->
+    <div class="login-link">
+      <ion-text>
+        ¿Ya tienes cuenta? 
+        <span class="link" (click)="goToLogin()">Inicia sesión</span>
+      </ion-text>
+    </div>
+  </div>
+</ion-content>

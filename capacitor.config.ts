@@ -1,21 +1,29 @@
-import type { CapacitorConfig } from '@capacitor/cli';
+import { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'io.ionic.starter',
+  appId: 'com.prueba.app',
   appName: 'PruebaApp',
   webDir: 'www',
   server: {
     androidScheme: 'https'
   },
   plugins: {
-    StatusBar: {
-      style: 'DARK',
-      backgroundColor: '#0f0c29',
-      overlaysWebView: false
-    },
     SplashScreen: {
-      launchShowDuration: 2000,
-      backgroundColor: '#0f0c29'
+      launchShowDuration: 0, // Deshabilitamos el splash nativo
+      launchAutoHide: true,
+      androidSplashResourceName: "splash",
+      androidScaleType: "CENTER_CROP",
+      showSpinner: false,
+      androidSpinnerStyle: "large",
+      iosSpinnerStyle: "small",
+      spinnerColor: "#999999",
+      splashFullScreen: true,
+      splashImmersive: true,
+      backgroundColor: "#667eea"
+    },
+    StatusBar: {
+      backgroundColor: "#667eea",
+      style: "dark"
     }
   }
 };

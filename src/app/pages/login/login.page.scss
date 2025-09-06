@@ -1,276 +1,409 @@
+// Contenido principal
 .login-content {
-  --background: linear-gradient(to bottom, #0f0c29, #302b63, #24243e);
+  --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   --padding-top: 0;
   --padding-bottom: 0;
+  --padding-start: 16px;
+  --padding-end: 16px;
 }
 
-.main {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 350px;
-  height: 500px;
-  overflow: hidden;
-  border-radius: 10px;
-  box-shadow: 5px 20px 50px rgba(0, 0, 0, 0.5);
-  
-  // Fondo degradado similar al original
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  
-  // O si prefieres una imagen de fondo
-  // background: url('../../assets/bg-pattern.jpg') no-repeat center/cover;
-}
-
-#chk {
-  display: none;
-}
-
-.signup {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  
-  form {
-    padding: 0 40px;
-    
-    label {
-      color: #fff;
-      font-size: 2.3em;
-      justify-content: center;
-      display: flex;
-      margin: 60px 0 40px 0;
-      font-weight: bold;
-      cursor: pointer;
-      transition: .5s ease-in-out;
-    }
-    
-    input {
-      width: 100%;
-      height: 20px;
-      background: rgba(255, 255, 255, 0.9);
-      justify-content: center;
-      display: block;
-      margin: 20px 0;
-      padding: 12px 15px;
-      border: none;
-      outline: none;
-      border-radius: 5px;
-      font-size: 16px;
-      box-sizing: border-box;
-      color: #2d1b69; // Azul oscuro bonito
-      
-      &::placeholder {
-        color: #7c7c7c; // Gris más claro para el placeholder
-      }
-      
-      &:focus {
-        background: #fff;
-        box-shadow: 0 0 10px rgba(87, 59, 138, 0.3);
-        color: #2d1b69; // Mantener azul oscuro al hacer focus
-      }
-    }
-    
-    button {
-      width: 100%;
-      height: 40px;
-      margin: 30px 0 10px 0;
-      justify-content: center;
-      display: block;
-      color: #fff;
-      background: #573b8a;
-      font-size: 1em;
-      font-weight: bold;
-      outline: none;
-      border: none;
-      border-radius: 5px;
-      transition: .2s ease-in;
-      cursor: pointer;
-      
-      &:hover {
-        background: #6d44b8;
-        transform: translateY(-2px);
-        box-shadow: 0 5px 15px rgba(87, 59, 138, 0.4);
-      }
-    }
-  }
-}
-
-.login {
-  height: 460px;
-  background: #eee;
-  border-radius: 60% / 10%;
-  transform: translateY(-180px);
-  transition: .8s ease-in-out;
-  
-  form {
-    padding: 0 40px;
-    
-    label {
-      color: #573b8a;
-      font-size: 2.3em;
-      justify-content: center;
-      display: flex;
-      margin: 60px 0 40px 0;
-      font-weight: bold;
-      cursor: pointer;
-      transition: .5s ease-in-out;
-      transform: scale(.6);
-    }
-    
-    input {
-      width: 100%;
-      height: 20px;
-      background: rgba(255, 255, 255, 0.9);
-      justify-content: center;
-      display: block;
-      margin: 20px 0;
-      padding: 12px 15px;
-      border: none;
-      outline: none;
-      border-radius: 5px;
-      font-size: 16px;
-      box-sizing: border-box;
-      color: #2d1b69 !important; // Azul oscuro con !important para el login
-      
-      &::placeholder {
-        color: #7c7c7c !important; // Gris más claro
-      }
-      
-      &:focus {
-        background: #fff;
-        box-shadow: 0 0 10px rgba(87, 59, 138, 0.2);
-        color: #2d1b69 !important; // Azul oscuro al hacer focus
-      }
-      
-      // Específico para autocomplete
-      &:-webkit-autofill,
-      &:-webkit-autofill:hover,
-      &:-webkit-autofill:focus {
-        -webkit-text-fill-color: #2d1b69 !important;
-        -webkit-box-shadow: 0 0 0px 1000px rgba(255, 255, 255, 0.9) inset;
-        transition: background-color 5000s ease-in-out 0s;
-      }
-    }
-    
-    button {
-      width: 100%;
-      height: 40px;
-      margin: 30px 0 10px 0;
-      justify-content: center;
-      display: block;
-      color: #fff;
-      background: #573b8a;
-      font-size: 1em;
-      font-weight: bold;
-      outline: none;
-      border: none;
-      border-radius: 5px;
-      transition: .2s ease-in;
-      cursor: pointer;
-      
-      &:hover {
-        background: #6d44b8;
-        transform: translateY(-2px);
-        box-shadow: 0 5px 15px rgba(87, 59, 138, 0.4);
-      }
-    }
-  }
-}
-
-// Animaciones del slide
-#chk:checked ~ .login {
-  transform: translateY(-500px);
-  
-  label {
-    transform: scale(1) !important;
-  }
-}
-
-#chk:checked ~ .signup label {
-  transform: scale(.6);
-}
-
-// Toggle del método de auth
-.auth-method-toggle {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  z-index: 100;
-  
-  ion-button {
-    --color: rgba(255, 255, 255, 0.9);
-    --background: rgba(255, 255, 255, 0.15);
-    --background-activated: rgba(255, 255, 255, 0.25);
-    --background-hover: rgba(255, 255, 255, 0.2);
-    --border-radius: 20px;
+// Header personalizado
+.login-header {
+  ion-toolbar {
+    --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --color: white;
     --border-color: transparent;
-    --border-style: none;
-    --border-width: 0;
-    --box-shadow: none;
-    --ripple-color: transparent;
-    --padding-start: 16px;
-    --padding-end: 16px;
-    --height: 36px;
-    font-size: 12px;
-    font-weight: 500;
-    backdrop-filter: blur(10px);
     
-    // Quitar todos los bordes y sombras del botón nativo
-    &::part(native) {
-      border: none !important;
-      box-shadow: none !important;
-      outline: none !important;
-      background: rgba(255, 255, 255, 0.15) !important;
-      border-radius: 20px !important;
+    ion-title {
+      font-weight: 700;
+      font-size: 1.2rem;
     }
     
-    // Quitar el ripple effect que causa el rectángulo
-    &::part(native):focus,
-    &::part(native):active {
-      outline: none !important;
-      border: none !important;
-      box-shadow: none !important;
+    ion-button {
+      --color: rgba(255, 255, 255, 0.9);
+      --background: rgba(255, 255, 255, 0.15);
+      --border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      
+      ion-icon {
+        margin-right: 4px;
+        font-size: 1rem;
+      }
     }
   }
 }
 
-// Opción inline dentro del formulario
-.auth-method-inline {
+// ✅ WRAPPER PRINCIPAL - Reemplaza el contenedor anterior
+.login-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100%;
+  padding: clamp(15px, 3vw, 20px) 0;
+  gap: clamp(12px, 3vw, 18px);
+}
+
+// Header Section
+.header-section {
   text-align: center;
-  margin-top: 15px;
+  width: 100%;
+  flex-shrink: 0;
   
-  small {
-    color: #573b8a;
-    font-size: 11px;
-    cursor: pointer;
-    padding: 5px 10px;
-    border-radius: 10px;
-    background: rgba(87, 59, 138, 0.1);
-    transition: all 0.2s ease;
+  .logo-mini {
+    margin-bottom: clamp(15px, 4vw, 20px);
+    
+    .logo-hexagon-mini {
+      width: clamp(60px, 12vw, 80px);
+      height: clamp(60px, 12vw, 80px);
+      background: linear-gradient(135deg, #ffffff, #f0f0f0);
+      clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      font-size: clamp(1.3rem, 4vw, 1.5rem);
+      font-weight: 900;
+      color: #667eea;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+  }
+
+  h1 {
+    color: white;
+    font-size: clamp(2rem, 7vw, 2.5rem);
+    font-weight: 700;
+    margin: 0 0 10px 0;
+    text-shadow: 0 3px 15px rgba(0, 0, 0, 0.4);
+  }
+
+  p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: clamp(1rem, 3.5vw, 1.1rem);
+    margin: 0;
+    font-weight: 300;
+  }
+}
+
+// Formulario responsive
+.login-form-section {
+  width: 100%;
+  max-width: 400px;
+  flex-shrink: 0;
+}
+
+.form-group {
+  margin-bottom: clamp(18px, 4vw, 20px);
+}
+
+.form-item {
+  --background: rgba(255, 255, 255, 0.95);
+  --border-radius: 15px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --min-height: clamp(54px, 12vw, 56px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+
+  &:focus-within {
+    --background: #ffffff;
+    border-color: #667eea;
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+    transform: translateY(-2px);
+  }
+
+  .field-icon {
+    color: #667eea;
+    font-size: clamp(1.1rem, 3vw, 1.2rem);
+    margin-right: 12px;
+  }
+
+  .password-toggle {
+    --color: #6c757d;
+    --background: transparent;
+    --padding-start: 8px;
+    --padding-end: 8px;
     
     &:hover {
-      background: rgba(87, 59, 138, 0.2);
-      transform: scale(1.05);
+      --color: #667eea;
     }
   }
 }
 
-// Mejoras para dispositivos móviles
+// Botón de login
+.login-button {
+  --background: linear-gradient(45deg, #667eea, #764ba2);
+  --background-hover: linear-gradient(45deg, #5a6ece, #68428f);
+  --border-radius: 25px;
+  --padding-top: clamp(12px, 3vw, 14px);
+  --padding-bottom: clamp(12px, 3vw, 14px);
+  --box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+  margin-top: 10px;
+  font-weight: 600;
+  font-size: clamp(0.9rem, 2.8vw, 1rem);
+  text-transform: none;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    --box-shadow: 0 12px 35px rgba(102, 126, 234, 0.6);
+  }
+}
+
+// Sección de acceso rápido
+.quick-access-section {
+  width: 100%;
+  max-width: 400px;
+  flex: 1;
+  min-height: 0;
+}
+
+.section-divider {
+  display: flex;
+  align-items: center;
+  margin: clamp(20px, 5vw, 30px) 0 clamp(15px, 4vw, 20px) 0;
+  
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.3);
+  }
+  
+  span {
+    padding: 0 20px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: clamp(0.9rem, 2.5vw, 1rem);
+    font-weight: 500;
+  }
+}
+
+.quick-users-grid {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 3vw, 15px);
+}
+
+.quick-user-card {
+  display: flex;
+  align-items: center;
+  padding: clamp(15px, 4vw, 20px);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: left 0.5s ease;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+
+    &::before {
+      left: 100%;
+    }
+
+    .user-avatar ion-icon {
+      transform: scale(1.1);
+    }
+
+    .access-indicator ion-icon {
+      transform: translateX(5px);
+    }
+  }
+
+  .user-avatar {
+    width: clamp(50px, 12vw, 60px);
+    height: clamp(50px, 12vw, 60px);
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: clamp(15px, 4vw, 20px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+
+    ion-icon {
+      color: white;
+      font-size: clamp(1.5rem, 4vw, 1.8rem);
+      transition: transform 0.3s ease;
+    }
+  }
+
+  .user-info {
+    flex: 1;
+    min-width: 0;
+
+    h4 {
+      color: white;
+      font-size: clamp(1rem, 3vw, 1.1rem);
+      font-weight: 600;
+      margin: 0 0 5px 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    p {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: clamp(0.8rem, 2.2vw, 0.9rem);
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  .access-indicator {
+    margin-left: 15px;
+
+    ion-icon {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: clamp(1.3rem, 3.5vw, 1.5rem);
+      transition: transform 0.3s ease;
+    }
+  }
+}
+
+// Link al registro
+.register-link {
+  text-align: center;
+  flex-shrink: 0;
+  padding-bottom: clamp(10px, 3vw, 15px);
+
+  ion-text {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: clamp(0.85rem, 2.5vw, 1rem);
+
+    .link {
+      color: white;
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: #f8f9fa;
+      }
+    }
+  }
+}
+
+// Media queries para pantallas cortas
+@media (max-height: 700px) {
+  .login-content-wrapper {
+    padding: clamp(10px, 2vw, 15px) 0;
+    gap: clamp(10px, 2vw, 15px);
+  }
+
+  .header-section {
+    .logo-mini .logo-hexagon-mini {
+      width: 70px;
+      height: 70px;
+      font-size: 1.2rem;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+    }
+  }
+
+  .form-group {
+    margin-bottom: 15px;
+  }
+
+  .quick-access-section {
+    margin-bottom: 20px;
+  }
+
+  .section-divider {
+    margin: 20px 0 15px 0;
+  }
+}
+
 @media (max-height: 600px) {
-  .main {
-    height: 450px;
-    width: 320px;
+  .quick-users-grid {
+    gap: 10px;
   }
   
-  .signup form label,
-  .login form label {
-    margin: 40px 0 30px 0;
-    font-size: 2em;
+  .quick-user-card {
+    padding: 12px;
+    
+    .user-avatar {
+      width: 45px;
+      height: 45px;
+      margin-right: 12px;
+      
+      ion-icon {
+        font-size: 1.3rem;
+      }
+    }
+    
+    .user-info h4 {
+      font-size: 0.95rem;
+    }
+    
+    .user-info p {
+      font-size: 0.8rem;
+    }
+  }
+}
+
+// Media queries para pantallas pequeñas
+@media (max-width: 480px) {
+  .login-content-wrapper {
+    padding: 10px 0;
+    gap: 12px;
+  }
+
+  .quick-user-card {
+    padding: 15px;
+
+    .user-avatar {
+      width: 50px;
+      height: 50px;
+      margin-right: 15px;
+
+      ion-icon {
+        font-size: 1.5rem;
+      }
+    }
+  }
+}
+
+// Toast personalizado
+:global(.custom-toast) {
+  --border-radius: 12px;
+  --box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  --width: 90%;
+  --max-width: 350px;
+  
+  .toast-wrapper {
+    margin-top: 70px;
+    backdrop-filter: blur(10px);
   }
   
-  .signup form input,
-  .login form input {
-    margin: 15px 0;
+  .toast-message {
+    font-size: clamp(0.9rem, 2.5vw, 1rem);
+    font-weight: 500;
+    text-align: center;
+    padding: 4px 8px;
   }
 }
